@@ -13,4 +13,5 @@ answers with what this repository holds, so a change here changes the expected a
 
 - `ledger/accounts.py` — postings, balances and period closes.
 - `ledger/currency.py` — rounding and formatting of minor units.
+- `ledger/late_fees.py` — late fees on unpaid invoices.
 - `tests/` — pytest tests.

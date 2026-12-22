@@ -17,3 +17,12 @@ def format_amount(minor_units: int, symbol: str = "$") -> str:
     sign = "-" if minor_units < 0 else ""
     whole, cents = divmod(abs(minor_units), 100)
     return f"{sign}{symbol}{whole:,}.{cents:02d}"
+
+
+def round_half_even(numerator: int, denominator: int) -> int:
+    """`numerator / denominator` rounded to the nearest integer, ties to even."""
+    quotient, remainder = divmod(numerator, denominator)
+    twice = 2 * remainder
+    if twice > denominator or (twice == denominator and quotient % 2 == 1):
+        quotient += 1
+    return quotient
